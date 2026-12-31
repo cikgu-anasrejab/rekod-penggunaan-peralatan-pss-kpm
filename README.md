@@ -11,7 +11,7 @@ Sistem web untuk merekod dan menganalisis penggunaan peralatan Pusat Sumber Seko
 |---|---|
 | `Index.html` | Halaman sistem |
 | `Code.gs` | Pelayan Google Apps Script |
-| `manifest.json`, `buku-3d.webp`, fail ikon | Paparan dan pintasan aplikasi |
+| `manifest.json`, `buku-3d.webp`, `alat-3d.webp`, fail ikon | Paparan dan pintasan aplikasi |
 | `pratonton/` | Tangkapan skrin dengan data rekaan |
 
 Sebelum digunakan, isi ID Google Sheet dan URL Apps Script. Lihat [PANDUAN-PEMASANGAN.md](PANDUAN-PEMASANGAN.md).

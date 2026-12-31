@@ -153,6 +153,32 @@
     .hidden-overlay { opacity: 0; pointer-events: none; }
 
     /* --- Interaksi dan animasi --- */
+    /* --- Hero --- */
+    .hero { background: radial-gradient(120% 140% at 85% 0%, #4c2fc4 0%, #2f1f86 45%, #1c1259 100%); box-shadow: 0 10px 30px -10px rgba(49, 38, 117, 0.5); }
+    .hero-aurora { position: absolute; border-radius: 50%; filter: blur(60px); pointer-events: none; }
+    .hero-aurora.a { width: 420px; height: 300px; left: -120px; bottom: -160px; background: rgba(236, 72, 153, 0.4); animation: aurora 14s ease-in-out infinite alternate; }
+    .hero-aurora.b { width: 480px; height: 320px; right: -80px; top: -140px; background: rgba(56, 189, 248, 0.32); animation: aurora 18s ease-in-out infinite alternate-reverse; }
+    @keyframes aurora { to { transform: translate(120px, 40px) scale(1.25); } }
+    #hero-dust { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .hero-word { display: inline-block; animation: wordUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+    @keyframes wordUp { from { opacity: 0; transform: translateY(0.7em) rotate(4deg); } }
+
+    #hero-stage { --h: 190px; position: relative; height: var(--h); touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+    #hero-stage.dragging { cursor: grabbing; }
+    .hero-disc { position: absolute; left: 50%; top: 66%; width: min(94%, 430px); height: 34%; transform: translate(-50%, -50%); border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.28); background: radial-gradient(closest-side, rgba(167, 139, 250, 0.55), rgba(99, 102, 241, 0.12) 70%, transparent); }
+    .hero-ping { position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgba(196, 181, 253, 0.7); animation: discPing 3.6s ease-out infinite; }
+    .hero-ping + .hero-ping { animation-delay: 1.8s; }
+    @keyframes discPing { from { transform: scale(0.35); opacity: 0.9; } to { transform: scale(1.12); opacity: 0; } }
+    .hero-book { position: absolute; left: 50%; top: 46%; width: calc(var(--h) * 0.72); height: calc(var(--h) * 0.72); margin: calc(var(--h) * -0.36) 0 0 calc(var(--h) * -0.36); z-index: 50; pointer-events: none; }
+    .hero-tool { position: absolute; left: 50%; top: 58%; width: calc(var(--h) * 0.48); height: calc(var(--h) * 0.48); margin: calc(var(--h) * -0.24) 0 0 calc(var(--h) * -0.24); border-radius: 50%; will-change: transform; }
+    .hero-tool span { position: absolute; inset: 0; background: url("alat-3d.webp") calc(var(--i) * 25%) 0 / 500% 100%; filter: drop-shadow(0 8px 8px rgba(18, 4, 77, 0.4)); transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .hero-tool:hover span { transform: scale(1.14) rotate(-4deg); }
+    .hero-tool:focus-visible { outline: 3px solid #fde68a; outline-offset: 2px; }
+    .hero-tool[aria-pressed="true"]::before { content: ""; position: absolute; inset: -10%; border-radius: 50%; background: radial-gradient(closest-side, rgba(253, 224, 71, 0.75), transparent); }
+    .hero-tool[aria-pressed="true"]::after { content: "\2713"; position: absolute; right: 2%; top: 2%; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: #fbbf24; color: #1e1b4b; font-weight: 800; font-size: 14px; }
+    @media (min-width: 1024px) { #hero-stage { --h: 270px; } }
+
     .header-glow {
       position: absolute; inset: 0; pointer-events: none;
       background: radial-gradient(420px circle at var(--mx, 75%) var(--my, 20%), rgba(167, 139, 250, 0.45), transparent 70%);
@@ -295,25 +321,21 @@
   </div>
 
   <div id="main-app">
-    <header class="header-pattern w-full text-white relative z-40 overflow-hidden">
+    <header class="hero w-full text-white relative z-40 overflow-hidden">
+      <div class="hero-aurora a"></div>
+      <div class="hero-aurora b"></div>
+      <canvas id="hero-dust" aria-hidden="true"></canvas>
       <div class="header-glow"></div>
 
-      <div class="w-full max-w-7xl mx-auto px-4 py-4 lg:px-8 relative z-10">
-        <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-          <div>
-            <div class="flex items-center gap-2.5 sm:gap-3 mb-2 sm:mb-4">
-              <img src="buku-3d.webp" alt="" width="64" height="64" class="book-3d w-12 h-12 sm:w-16 sm:h-16 shrink-0">
-              <div>
-                <p class="uppercase tracking-[0.15em] font-bold text-[8px] sm:text-[10px] text-amber-200">Jabatan Pendidikan Negeri Melaka</p>
-                <div class="flex items-center gap-2 mt-0.5 sm:mt-1">
-                  <span id="user-role-badge" class="hidden"></span>
-                  <span id="user-school-name" class="text-[10px] sm:text-xs font-medium text-indigo-100 hidden"></span>
-                </div>
-              </div>
+      <div class="w-full max-w-7xl mx-auto px-4 py-4 lg:px-8 lg:py-6 relative z-10">
+        <div class="grid lg:grid-cols-2 gap-3 lg:gap-8 items-center">
+          <div class="min-w-0">
+            <p class="font-semibold text-xs sm:text-sm text-amber-200">Jabatan Pendidikan Negeri Melaka</p>
+            <h1 class="display-font font-bold text-[1.7rem] sm:text-4xl lg:text-5xl leading-tight mt-1 mb-2 tracking-tight" style="text-wrap: balance"><span class="hero-word" style="animation-delay: 0ms">Rekod</span> <span class="hero-word" style="animation-delay: 90ms">Penggunaan</span> <span class="hero-word" style="animation-delay: 180ms">Peralatan</span> <span class="hero-word" style="animation-delay: 270ms">PSS</span></h1>
+            <div class="flex flex-wrap items-center gap-2 mb-4 lg:mb-6">
+              <span id="user-role-badge" class="hidden"></span>
+              <span id="user-school-name" class="text-xs sm:text-sm font-medium text-indigo-100 hidden"></span>
             </div>
-            <h1 class="display-font font-bold text-xl sm:text-3xl md:text-4xl leading-tight mb-1 sm:mb-2 tracking-tight">Rekod Penggunaan Peralatan PSS</h1>
-          </div>
-
           <div class="flex flex-col sm:flex-row items-center gap-3">
             <nav aria-label="Navigasi aplikasi" class="flex p-1 rounded-xl sm:rounded-2xl bg-white/10 backdrop-blur-md w-full sm:w-auto border border-white/10">
               <button id="dashboard-tab" type="button" class="nav-button flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-3 py-2 sm:px-5 sm:py-3 rounded-lg sm:rounded-xl font-bold text-xs sm:text-sm text-white/90">
@@ -330,14 +352,28 @@
               <i data-lucide="log-out" class="w-4 h-4"></i> Keluar
             </button>
           </div>
+          </div>
+
+          <div class="min-w-0">
+            <div id="hero-stage" role="group" aria-label="Pilih peralatan">
+              <div class="hero-disc"><i class="hero-ping"></i><i class="hero-ping"></i></div>
+              <div class="hero-book"><img src="buku-3d.webp" alt="" draggable="false" class="book-3d w-full h-full"></div>
+            <button type="button" class="hero-tool" style="--i: 0" data-check="tv" data-key="tv" aria-pressed="false" aria-label="Smart TV"><span></span></button>
+            <button type="button" class="hero-tool" style="--i: 1" data-check="green" data-key="green" aria-pressed="false" aria-label="Green Screen"><span></span></button>
+            <button type="button" class="hero-tool" style="--i: 2" data-check="laminating" data-key="laminating" aria-pressed="false" aria-label="Laminator"><span></span></button>
+            <button type="button" class="hero-tool" style="--i: 3" data-check="led" data-key="led" aria-pressed="false" aria-label="Lampu LED"><span></span></button>
+            <button type="button" class="hero-tool" style="--i: 4" data-check="microphone" data-key="microfon" aria-pressed="false" aria-label="Mikrofon"><span></span></button>
+            </div>
+            <p id="hero-caption" class="text-center text-xs sm:text-sm font-medium text-indigo-100"></p>
+          </div>
         </div>
       </div>
     </header>
 
-    <main class="w-full max-w-7xl mx-auto lg:px-8">
+    <main class="w-full max-w-7xl mx-auto sm:px-4 lg:px-8">
       
       <section id="dashboard-view" class="hidden opacity-0 transition-opacity duration-300 pt-4" aria-labelledby="dashboard-heading">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4 px-3 sm:px-0">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-4 px-3 sm:px-0">
           <div class="flex items-center gap-3">
             <div class="p-2 bg-indigo-100 text-indigo-600 rounded-lg"><i data-lucide="bar-chart-2" class="w-5 h-5"></i></div>
             <h2 id="dashboard-heading" class="text-xl md:text-2xl font-bold text-slate-800 tracking-tight">Ringkasan Analitik <span id="dash-context" class="text-sm font-medium text-slate-500 ml-2 hidden sm:inline-block"></span></h2>
@@ -810,6 +846,7 @@
       document.getElementById("dashboard-tab").classList.toggle("active", isDashboard);
       document.getElementById("form-tab").classList.toggle("active", !isDashboard && !isQr);
       document.getElementById("qr-tab").classList.toggle("active", isQr);
+      syncHero();
     }
 
     // Pulihkan sesi tab ini. Pelayan tetap mengesahkan token pada setiap permintaan.
@@ -1184,6 +1221,7 @@
       document.getElementById("total-records-note").textContent = periodText();
 
       renderChips();
+      syncHero();
       renderTrend();
       renderEquipment();
       renderHeatmap();
@@ -1770,6 +1808,7 @@
       const parts = [daerah, sekolah, tarikh, masa, equipmentChecked, namaGuru, tujuan];
       const done = parts.filter(Boolean).length;
       const isValid = done === parts.length;
+      syncHero();
       document.getElementById("form-progress-bar").style.width = `${done / parts.length * 100}%`;
       document.getElementById("form-progress-text").textContent = isValid ? "Sedia untuk dihantar" : `${done} daripada ${parts.length} selesai`;
       
@@ -1974,6 +2013,153 @@
         header.style.setProperty("--my", `${e.clientY - b.top}px`);
       });
     }
+
+    // --- HERO: alat mengorbit buku. Tekan alat untuk memilihnya dalam borang atau menapis dashboard ---
+    function heroMode() {
+      if (!document.getElementById("form-view").classList.contains("hidden")) return "form";
+      return document.getElementById("dashboard-view").classList.contains("hidden") ? "" : "dashboard";
+    }
+
+    function syncHero() {
+      const mode = heroMode();
+      const picked = [];
+      document.querySelectorAll(".hero-tool").forEach(b => {
+        const on = mode === "form" ? document.getElementById(b.dataset.check).checked : mode === "dashboard" && pickFilter.alat === b.dataset.key;
+        b.setAttribute("aria-pressed", on);
+        if (on) picked.push(b.getAttribute("aria-label"));
+      });
+      document.getElementById("hero-caption").textContent = picked.length
+        ? `${mode === "form" ? "Dipilih" : "Ditapis"}: ${picked.join(", ")}`
+        : { form: "Tekan alat yang digunakan, atau leret untuk memutar.", dashboard: "Tekan alat untuk menapis dashboard, atau leret untuk memutar." }[mode] || "Leret untuk memutar.";
+    }
+
+    (function setupHero() {
+      const stage = document.getElementById("hero-stage");
+      const tools = [...stage.querySelectorAll(".hero-tool")];
+      const book = stage.querySelector(".hero-book");
+      const step = Math.PI * 2 / tools.length;
+      let angle = Math.PI / 2, speed = 0, target = null, drag = null, moved = false, hover = false, visible = true, last = 0, frame = 0;
+      let intro = reduceMotion ? 1 : 0, px = 0, py = 0, tx = 0, ty = 0;
+
+      function place(time) {
+        const w = Math.min(stage.clientWidth * 0.40, 205), h = stage.clientHeight * 0.17;
+        const spread = 1 - (1 - intro) ** 3;
+        tools.forEach((b, i) => {
+          const a = angle + i * step;
+          const depth = Math.sin(a); // 1 = paling hadapan, -1 = di belakang buku
+          const bob = reduceMotion ? 0 : Math.sin(time / 900 + i * 1.7) * 4;
+          b.style.transform = `translate(${Math.cos(a) * w * spread + px * (8 + depth * 8)}px, ${depth * h * spread + bob + py * 6}px) scale(${(0.8 + depth * 0.24) * (0.3 + 0.7 * spread)})`;
+          b.style.zIndex = Math.round(50 + depth * 40);
+          b.style.filter = `brightness(${(0.86 + depth * 0.14).toFixed(2)})`;
+        });
+        book.style.transform = `perspective(600px) translate(${px * -6}px, ${py * -4}px) rotateY(${px * 22}deg) rotateX(${py * -14}deg)`;
+        drawDust(time);
+      }
+
+      function tick(now) {
+        const dt = Math.min(50, Math.max(0, now - last));
+        last = now;
+        intro = Math.min(1, intro + dt / 1100);
+        px += (tx - px) * 0.08; py += (ty - py) * 0.08;
+        if (target !== null) {
+          angle += (target - angle) * Math.min(1, dt / 160);
+          if (Math.abs(target - angle) < 0.004 && !hover) target = null;
+        } else if (!drag) {
+          speed += ((hover ? 0 : 0.00022) - speed) * Math.min(1, dt / 500);
+          angle += speed * dt;
+        }
+        place(now);
+        frame = requestAnimationFrame(tick);
+      }
+
+      const run = () => {
+        cancelAnimationFrame(frame);
+        if (!reduceMotion && visible && !document.hidden) { last = performance.now(); frame = requestAnimationFrame(tick); }
+      };
+      new IntersectionObserver(e => { visible = e[0].isIntersecting; run(); }).observe(stage);
+      document.addEventListener("visibilitychange", run);
+      window.addEventListener("resize", () => place(performance.now()));
+
+      // Putar alat ke hadapan melalui arah terdekat
+      function bringFront(i) {
+        const goal = Math.PI / 2 - i * step;
+        target = goal + Math.round((angle - goal) / (Math.PI * 2)) * Math.PI * 2;
+        if (reduceMotion) { angle = target; target = null; place(0); }
+      }
+
+      stage.addEventListener("pointerdown", (e) => {
+        if (e.button) return;
+        drag = { id: e.pointerId, x: e.clientX, at: e.timeStamp };
+        moved = false;
+      });
+      window.addEventListener("pointermove", (e) => {
+        if (!drag || e.pointerId !== drag.id) return;
+        const dx = e.clientX - drag.x;
+        if (!moved && Math.abs(dx) < 6) return;
+        moved = true;
+        target = null;
+        stage.classList.add("dragging");
+        angle -= dx * 0.009;
+        speed = Math.max(-0.008, Math.min(0.008, -dx * 0.009 / Math.max(8, e.timeStamp - drag.at)));
+        drag.x = e.clientX;
+        drag.at = e.timeStamp;
+        if (reduceMotion) place(0);
+      });
+      const release = (e) => {
+        if (!drag || e.pointerId !== drag.id) return;
+        drag = null;
+        stage.classList.remove("dragging");
+      };
+      window.addEventListener("pointerup", release);
+      window.addEventListener("pointercancel", release);
+
+      // Berhenti berputar semasa tetikus atau papan kekunci berada pada alat, supaya mudah ditekan
+      stage.addEventListener("pointerover", e => { hover = e.pointerType === "mouse" && !!e.target.closest(".hero-tool"); });
+      stage.addEventListener("pointerleave", () => { hover = stage.contains(document.activeElement) && document.activeElement.matches(":focus-visible"); });
+      stage.addEventListener("focusin", e => { if (e.target.matches(":focus-visible")) { hover = true; bringFront(tools.indexOf(e.target)); } });
+      stage.addEventListener("focusout", () => { hover = false; });
+
+      stage.addEventListener("click", (e) => {
+        const tool = e.target.closest(".hero-tool");
+        if (!tool || (moved && e.detail)) return;
+        bringFront(tools.indexOf(tool));
+        const mode = heroMode();
+        if (mode === "form") {
+          const check = document.getElementById(tool.dataset.check);
+          check.checked = !check.checked;
+          check.dispatchEvent(new Event("change", { bubbles: true }));
+        } else if (mode === "dashboard" && currentUser.role) {
+          toggleFilter("alat", tool.dataset.key);
+        }
+      });
+
+      const header = stage.closest("header");
+      header.addEventListener("pointermove", (e) => {
+        if (e.pointerType !== "mouse") return;
+        const b = header.getBoundingClientRect();
+        tx = ((e.clientX - b.left) / b.width - 0.5) * 2;
+        ty = ((e.clientY - b.top) / b.height - 0.5) * 2;
+      });
+      header.addEventListener("pointerleave", () => { tx = ty = 0; });
+
+      // Debu cahaya di latar; dilukis sekali sahaja jika animasi dikurangkan
+      const canvas = document.getElementById("hero-dust"), ctx = canvas.getContext("2d");
+      const dust = Array.from({ length: 46 }, () => ({ x: Math.random(), y: Math.random(), r: 0.6 + Math.random() * 1.8, v: 0.4 + Math.random(), p: Math.random() * 6.28 }));
+      function drawDust(now) {
+        const W = canvas.clientWidth, H = canvas.clientHeight;
+        if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
+        ctx.clearRect(0, 0, W, H);
+        ctx.fillStyle = "#e0e7ff";
+        dust.forEach(d => {
+          const y = ((d.y - now * 0.000012 * d.v) % 1 + 1) % 1;
+          ctx.globalAlpha = 0.25 + 0.4 * Math.abs(Math.sin(now / 1400 + d.p));
+          ctx.beginPath();
+          ctx.arc(d.x * W + px * d.r * -8, y * H, d.r, 0, 6.29);
+          ctx.fill();
+        });
+      }
+      place(0);
+    })();
 
     // Lapisan ini tidak menerima klik, jadi borang boleh terus digunakan
     function celebrate() {

@@ -37,7 +37,7 @@ atau `ID DELIMA SEKOLAH` pada tab `SenaraiSekolah`. Pastikan lajur ini lengkap d
 2. Dalam Manage deployments, arkibkan (Archive) semua penerapan lama yang lain.
    Penerapan lama yang masih aktif tetap mendedahkan rekod.
 3. Gantikan halaman HTML dengan `Index.html` yang baharu.
-4. Muat naik `manifest.json`, `buku-3d.webp` dan lima fail ikon PNG ke folder yang sama dengan halaman HTML.
+4. Muat naik `manifest.json`, `buku-3d.webp`, `alat-3d.webp` dan lima fail ikon PNG ke folder yang sama dengan halaman HTML.
    Jangan tukar nama fail ini. Halaman mesti dibuka melalui https://.
 
 ## 5. Uji
@@ -57,5 +57,5 @@ atau `ID DELIMA SEKOLAH` pada tab `SenaraiSekolah`. Pastikan lajur ini lengkap d
 | "Terlalu banyak permintaan kod" | Had ialah 5 kod sejam bagi setiap e-mel. Tunggu dan cuba lagi. |
 | "Ralat pelayan" | Apps Script > Executions untuk melihat punca. Jalankan `sediakanSistem` semula. |
 | Perubahan tidak berkesan | Terapkan semula dengan New version. |
-| Ikon tidak muncul pada pintasan | Pastikan `manifest.json`, `buku-3d.webp` dan fail PNG berada dalam folder yang sama, kemudian padam pintasan dan tambah semula. |
+| Ikon tidak muncul pada pintasan | Pastikan `manifest.json`, `buku-3d.webp`, `alat-3d.webp` dan fail PNG berada dalam folder yang sama, kemudian padam pintasan dan tambah semula. |
 | Rekod tersalah padam | Data asal ada dalam tab tersembunyi `LogAudit`. |
