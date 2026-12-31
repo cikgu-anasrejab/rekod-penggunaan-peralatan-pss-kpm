@@ -15,7 +15,7 @@ ID Google Sheet sengaja dikosongkan dalam repositori awam. Isi dalam Apps Script
 ## 2. Pasang pelayan
 1. Buka projek Apps Script sedia ada menggunakan akaun yang menerapkan sistem.
 2. Gantikan keseluruhan kandungan `Code.gs`, kemudian simpan.
-3. Pilih fungsi `sediakanSistem` > Run > benarkan akses. Kebenaran menghantar e-mel diperlukan untuk kod log masuk.
+3. Pilih fungsi `sediakanSistem` > Run > benarkan akses. Kebenaran menghantar e-mel hanya digunakan jika `GUNA_KOD_EMEL = true`.
 4. Semak Google Sheet:
    - tab `AksesSistem` wujud dan e-mel anda disenaraikan sebagai `admin`;
    - lajur `ID Rekod` wujud di hujung tab `RekodPenggunaan`.
@@ -53,6 +53,8 @@ atau `ID DELIMA SEKOLAH` pada tab `SenaraiSekolah`. Pastikan lajur ini lengkap d
 
 | Masalah | Tindakan |
 |---|---|
+| "E-mel ini tidak berdaftar" | Tambah e-mel dalam `AksesSistem`, atau pastikan sekolah GPM ada dalam `SenaraiSekolah`. |
+| Mahu log masuk yang lebih selamat | Tetapkan `GUNA_KOD_EMEL = true` dalam `Code.gs`, kemudian terapkan versi baharu. |
 | Kod log masuk tidak diterima | Semak folder spam dan pastikan e-mel tepat dalam Sheet. |
 | "Terlalu banyak permintaan kod" | Had ialah 5 kod sejam bagi setiap e-mel. Tunggu dan cuba lagi. |
 | "Ralat pelayan" | Apps Script > Executions untuk melihat punca. Jalankan `sediakanSistem` semula. |

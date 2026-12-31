@@ -12,6 +12,10 @@ const TAB_AKSES = 'AksesSistem';
 const TAB_AUDIT = 'LogAudit';
 const LAJUR_ID = 'ID Rekod';
 
+// false: log masuk dengan e-mel berdaftar sahaja. true: kod 6 digit dihantar ke e-mel dahulu (lebih selamat).
+const GUNA_KOD_EMEL = false;
+const MAKS_LOG_MASUK_SEJAM = 30; // bagi setiap e-mel, apabila GUNA_KOD_EMEL = false
+
 const TEMPOH_SESI = 21600;       // 6 jam (had maksimum CacheService)
 const TEMPOH_KOD = 600;          // 10 minit
 const MAKS_CUBAAN_KOD = 5;       // cubaan bagi setiap kod
@@ -95,6 +99,8 @@ function mintaKod_(d) {
   const emel = kecil_(d.emel);
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emel) || emel.length > 120) throw ralat_('Alamat e-mel tidak sah.');
 
+  if (!GUNA_KOD_EMEL) return masukTerus_(emel);
+
   const cabaran = Utilities.getUuid();
   const jawapan = { status: 'success', cabaran: cabaran };
   // Jawapan sama diberi kepada e-mel yang tidak berdaftar supaya senarai pengguna tidak dapat diteka
@@ -119,6 +125,20 @@ function mintaKod_(d) {
   return jawapan;
 }
 
+/** Log masuk tanpa kod. Setiap log masuk dicatat dalam LogAudit. */
+function masukTerus_(emel) {
+  const pengguna = denganKunci_(() => {
+    if (!hadKadar_('masuk:' + cincang_(emel), MAKS_LOG_MASUK_SEJAM, 3600)) {
+      throw ralat_('Terlalu banyak cubaan log masuk. Cuba lagi selepas satu jam.');
+    }
+    const p = cariPengguna_(emel);
+    if (!p) throw ralat_('E-mel ini tidak berdaftar. Semak ejaan atau hubungi admin.');
+    audit_(emel, 'LOG MASUK', { 'id rekod': '' });
+    return p;
+  });
+  return bukaSesi_(emel, pengguna);
+}
+
 function sahkanKod_(d) {
   const cache = CacheService.getScriptCache();
   const kunci = 'cabaran:' + String(d.cabaran || '').slice(0, 60);
@@ -137,8 +157,12 @@ function sahkanKod_(d) {
 
   const pengguna = cariPengguna_(emel);
   if (!pengguna) throw ralat_('Akaun tidak lagi mempunyai kebenaran.');
+  return bukaSesi_(emel, pengguna);
+}
+
+function bukaSesi_(emel, pengguna) {
   const token = Utilities.getUuid() + Utilities.getUuid();
-  cache.put('sesi:' + cincang_(token), emel, TEMPOH_SESI);
+  CacheService.getScriptCache().put('sesi:' + cincang_(token), emel, TEMPOH_SESI);
   return { status: 'success', token: token, user: pengguna };
 }
 

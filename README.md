@@ -2,7 +2,7 @@
 
 Sistem web untuk merekod dan menganalisis penggunaan peralatan Pusat Sumber Sekolah, menggunakan satu halaman HTML, Google Apps Script dan Google Sheet.
 
-- Log masuk dengan kod e-mel, mengikut peranan (admin, PPD, GPM)
+- Log masuk dengan e-mel berdaftar, mengikut peranan (admin, PPD, GPM). Kod pengesahan e-mel boleh dihidupkan melalui `GUNA_KOD_EMEL` dalam `Code.gs`
 - Dashboard interaktif, eksport Excel dan PDF
 - Kod QR borang bagi setiap sekolah
 - Pintasan ke skrin utama telefon
