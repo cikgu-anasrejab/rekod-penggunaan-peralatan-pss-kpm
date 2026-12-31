@@ -1,12 +1,12 @@
 # Panduan Pemasangan: Rekod Penggunaan Peralatan PSS
 
-Pasang `Code.gs` dan `Index.html` pada masa yang sama. Fail baharu tidak serasi dengan fail lama.
+Pasang `Code.gs` dan `index.html` pada masa yang sama. Fail baharu tidak serasi dengan fail lama.
 Laksanakan semasa sistem kurang digunakan.
 
 ## Tetapan sebelum memasang
-Dua nilai ini sengaja dikosongkan dalam repositori awam. Isi dalam salinan anda sahaja:
+ID Google Sheet sengaja dikosongkan dalam repositori awam. Isi dalam Apps Script sahaja:
 - `Code.gs`: gantikan `ISI_ID_GOOGLE_SHEET` dengan ID Google Sheet.
-- `Index.html`: gantikan `ISI_URL_APPS_SCRIPT_EXEC` dengan URL `/exec` Apps Script.
+- `index.html`: kemas kini `SCRIPT_URL` hanya jika URL `/exec` Apps Script berubah.
 
 ## 1. Sandaran
 1. Buka Google Sheet > File > Make a copy.
@@ -36,7 +36,7 @@ atau `ID DELIMA SEKOLAH` pada tab `SenaraiSekolah`. Pastikan lajur ini lengkap d
    URL `/exec` kekal sama. Execute as: Me. Who has access: Anyone.
 2. Dalam Manage deployments, arkibkan (Archive) semua penerapan lama yang lain.
    Penerapan lama yang masih aktif tetap mendedahkan rekod.
-3. Gantikan halaman HTML dengan `Index.html` yang baharu.
+3. Kemas kini `index.html` di `main`. GitHub Pages menerbitkannya secara automatik.
 4. Muat naik `manifest.json`, `buku-3d.webp`, `alat-3d.webp` dan lima fail ikon PNG ke folder yang sama dengan halaman HTML.
    Jangan tukar nama fail ini. Halaman mesti dibuka melalui https://.
 

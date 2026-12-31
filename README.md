@@ -9,11 +9,11 @@ Sistem web untuk merekod dan menganalisis penggunaan peralatan Pusat Sumber Seko
 
 | Fail | Kegunaan |
 |---|---|
-| `Index.html` | Halaman sistem |
+| `index.html` | Halaman sistem (diterbitkan melalui GitHub Pages) |
 | `Code.gs` | Pelayan Google Apps Script |
 | `manifest.json`, `buku-3d.webp`, `alat-3d.webp`, fail ikon | Paparan dan pintasan aplikasi |
 | `pratonton/` | Tangkapan skrin dengan data rekaan |
 
-Sebelum digunakan, isi ID Google Sheet dan URL Apps Script. Lihat [PANDUAN-PEMASANGAN.md](PANDUAN-PEMASANGAN.md).
+Sebelum memasang pelayan, isi ID Google Sheet dalam `Code.gs`. URL Apps Script dalam `index.html` memang awam; rekod dilindungi oleh log masuk di pelayan. Lihat [PANDUAN-PEMASANGAN.md](PANDUAN-PEMASANGAN.md).
 
 Jangan simpan ID Google Sheet, data sekolah atau rekod guru dalam repositori awam ini.
